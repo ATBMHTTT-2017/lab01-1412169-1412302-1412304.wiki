@@ -1,7 +1,3 @@
-
-# BÁO CÁO BÀI TẬP 1 MÔN AN TOÀN BẢO MẬT HỆ THỐNG THÔNG TIN
-# PHÂN QUYỀN CƠ SỞ DỮ LIỆU
-
 ## 1) Lược đồ cơ sở dữ liệu
 ## 2) Tạo user
 Để tạo tài khoản ta thực hiện câu lệnh sau: 
