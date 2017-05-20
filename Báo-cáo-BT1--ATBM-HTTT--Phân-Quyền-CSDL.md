@@ -96,7 +96,9 @@
 + ### Ví dụ từ mã nguồn: 
 
 >`Select count (*) into num from PhongBan, ChiNhanh, DuAn where user = truongPhong or user = truongChiNhanh or user = truongDA;`
+
 >` if (num > 0) then`
+
 >`  RETURN '';`
 
 + #### Function 2 (Select_Phong): Trả về vị từ là maPhong ứng với user là nhân viên bình thường, nếu user là trưởng phòng hoặc là trưởng chi nhánh hoặc là trưởng đề án thì được xem hết dữ liệu ở bảng NhanVien và sau đó gắn vào policy (Select_Phong) áp dụng cũng cho bảng NhanVien. Ý nghĩa: Lấy ra những nhân viên cùng phòng ban.
@@ -148,9 +150,79 @@
 
 ### Trưởng chi nhánh được phép truy xuất tất cả dữ liệu chi tiêu của dự án của tất cả các phòng ban thuộc quyền quản lý của mình.
 
+#### Gán nhãn cho dữ liệu bảng ChiTieu
+
++ ### Ví dụ từ mã nguồn:
+
+>`UPDATE CHITIEU SET OLS_DUAN = char_to_label ('ACCESS_DUAN', 'GH:KH:DN')`
+
+>`WHERE MACHITIEU = 'CT101';`
+
+##### Sau đó gán nhãn cho các user là Trưởng chi nhánh
+
++ ### Ví dụ từ mã nguồn:
+
+>`BEGIN`
+
+>`sa_user_admin.set_user_labels`
+
+>`(policy_name => 'ACCESS_DUAN',`
+
+>`user_name => 'NV001',`
+
+>`max_read_label => 'BMC:NS,KT,KH:DN',`
+
+>`max_write_label => 'BMC:NS,KT,KH:DN',`
+
+>`min_write_label => 'GH',`
+
+>`def_label => 'BMC:NS,KT,KH:DN',`
+
+>`row_label => 'BMC:NS,KT,KH:DN');`
+
+>`END;`
+
+#### Cấp quyền select trên bảng ChiTieu cho các Trưởng chi nhánh
+
++ ### Ví dụ từ mã nguồn:
+
+>`grant select on ChiTieu to Truong_CN_CTY;`
+
 ### Trưởng chi nhánh Hà Nội được phép truy xuất dữ liệu của chi nhánh Hà Nội và tất cả các chi nhánh khác.
 
 ### Trưởng phòng được phép đọc dữ liệu dự án của tất cả phòng ban nhưng chỉ được phép ghi dữ liệu dự án thuộc phòng của mình.
+
+#### Gán nhãn cho dữ liệu bảng DuAn
+
++ ### Ví dụ từ mã nguồn:
+
+>`UPDATE DUAN SET OLS_DUAN = char_to_label ('ACCESS_DUAN', 'GH:KH:DN')`
+
+>`WHERE mada = 'DA002';`
+
+##### Sau đó gán nhãn cho các user là Trưởng phòng
+
++ ### Ví dụ từ mã nguồn:
+
+>`BEGIN`
+
+>`sa_user_admin.set_user_labels`
+
+>`(policy_name => 'ACCESS_DUAN',`
+
+>`user_name => 'NV031',`
+
+>`max_read_label => 'BMC:NS,KT,KH:DN',`
+
+>`max_write_label => 'BMC:NS:DN',`
+
+>`min_write_label => 'GH',`
+
+>`def_label => 'BMC:NS,KT,KH:DN',`
+
+>`row_label => 'BMC:NS:DN');`
+
+>`END;`
 
 ### Nhân viên chỉ được đọc dữ liệu dự mình tham gia.
 
