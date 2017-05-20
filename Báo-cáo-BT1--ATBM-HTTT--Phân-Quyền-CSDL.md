@@ -116,7 +116,43 @@
 ### Giải pháp: Tạo ra 1 function (Select_ChiTieu_TruongPhong) trả về vị từ là DUAN ứng với user là trưởng phòng của dự án trong phòng ban mình và sau đó gắn vào policy (S_ChiTieu_TruongPhong) để áp dụng cho bảng ChiTieu. Ý nghĩa: Trưởng phòng chỉ được phép đọc thông tin chi tiêu của dự án trong phòng ban mình quản lý
 
 ## Policy 9: Mỗi dự án trong công ty có các mức độ nhạy cảm được đánh dấu bao gồm “Thông thường”, “Giới hạn”, “Bí mật”, “Bí mật cao”. Mỗi dự án có thể thuộc quyền quản lýcủa tổng công ty hoặc của 1 trong 3 chi nhánh “Tp.Hồ Chí Minh”, “Hà Nội”, “Đà Nẵng”. Mỗi dự án có thể liên quan đến các phòng ban: “Nhân sự”, “Kế toán”, “Kế hoạch”. Trưởng chi nhánh được phép truy xuất tất cả dữ liệu chi tiêu của dự án của tất cả các phòng ban thuộc quyền quản lý của mình. Trưởng chi nhánh Hà Nội được phép truy xuất dữ liệu của chi nhánh Hà Nội và tất cả các chi nhánh khác. Trưởng phòng được phép đọc dữ liệu dự án của tất cả phòng ban nhưng chỉ được phép ghi dữ liệu dự án thuộc phòng của mình. Nhân viên chỉ được đọc dữ liệu dự mình tham gia (OLS).
+### Tạo các thành phần policy.
 
+#### Tạo các level “Thông thường”, “Giới hạn”, “Bí mật”, “Bí mật cao”.
+
++ ### Ví dụ từ mã nguồn: 
+
+>`BEGIN`
+
+>`sa_components.create_level (policy_name => 'ACCESS_DUAN', long_name => 'THONGTHUONG', short_name => 'TT',level_num => 500);`
+
+>`END;`
+
+#### Tạo các compartment “Nhân sự”, “Kế toán”, “Kế hoạch”.
+
++ ### Ví dụ từ mã nguồn:
+
+>`EXECUTE sa_components.create_compartment ('ACCESS_DUAN',1000,'NS','NHANSU');`
+
+#### Tạo 1 Group cha (TONGCTY) và 3 group con (DaNang, HoChiMinh, HN).
+
++ ### Ví dụ từ mã nguồn:
+
+>`EXECUTE sa_components.create_group ('ACCESS_DUAN',2000,'DN','DANANG','TCT');`
+
+#### Tạo ra các label tương ứng
+
++ ### Ví dụ từ mã nguồn:
+
+>`EXECUTE sa_label_admin.create_label ('ACCESS_DUAN',100,'GH');`
+
+### Trưởng chi nhánh được phép truy xuất tất cả dữ liệu chi tiêu của dự án của tất cả các phòng ban thuộc quyền quản lý của mình.
+
+### Trưởng chi nhánh Hà Nội được phép truy xuất dữ liệu của chi nhánh Hà Nội và tất cả các chi nhánh khác.
+
+### Trưởng phòng được phép đọc dữ liệu dự án của tất cả phòng ban nhưng chỉ được phép ghi dữ liệu dự án thuộc phòng của mình.
+
+### Nhân viên chỉ được đọc dữ liệu dự mình tham gia.
 
 ## Policy 10: Mỗi thông tin thu chi sẽ được đánh dấu các mức độ “Nhạy cảm”, “Không nhạy cảm”, “Bí mật” và thuộc các nhóm như “Lương”, “Quản lý”, “Vật liệu”. Nhân viên phụ trách đủ các lĩnh vực, có cấp độ phù hợp mới được phép truy xuất dữ liệu thu chi. Ngoài ra, mỗi thông tin thu chi còn quy định cấp “Quản lý” hay “Nhân viên” để xác định dữ liệu này thuộc cấp quản lý của nhân viên hay quản lý dự án. Quản lý có thể xem tất cả thông tin thu chi của nhân viên (OLS).
 
