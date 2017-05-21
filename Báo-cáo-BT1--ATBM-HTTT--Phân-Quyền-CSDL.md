@@ -1,13 +1,9 @@
 # Tổng quan  về dữ liệu được khởi tạo
 
 + User NV000 là Giám Đốc
-
 + User NV001, NV101, NV201, NV301,... là các Trưởng chi nhánh
-
 + User NV011, NV021, NV031, NV NV011, NV021, NV031, NV041, NV111, NV121, NV131,... là các Trưởng phòng
-
 + User NV112, NV212, NV142, NV332, NV422,... là các Trưởng đề án
-
 + User NV012, NV022, NV042, NV043, NV113, NV122, NV143, NV213, NV232, NV243, NV333 là các Nhân viên bình thường
 
 ## Tạo user 
@@ -25,9 +21,12 @@
 
 >`create role <role name>;`
 
-*Ví dụ từ mã nguồn:* Tạo ra một role có tên là GiamDoc
+**Ví dụ từ mã nguồn:** Tạo ra một role có tên là GiamDoc
 
 >`create role GiamDoc;`
+
+**Code demo:**
+<lind demo policy1>
 
 ## Gán user vào role:
 
@@ -39,15 +38,22 @@
 
 >`grant GiamDoc to NV000;`
 
-## Policy 3: Chỉ trưởng phòng được phép cập nhật và thêm thông tin vào dự án (DAC) 
+**Code demo: **
+<link demo policy2>
 
-### Giải pháp: Gán quyền update và insert cho role Truong_Phong_CTY trên bảng DuAn
+## Gán quyền cho user:
 
-### Tận dụng role Truong_Phong_CTY đã được tạo từ policy 2, ta sẽ gán quyền Gán quyền update và insert cho role Truong_Phong_CTY trên bảng DuAn
+**Câu lệnh thực hiện gán quyền cho user:**
 
-+ #### Ví dụ từ mã nguồn:
+>`grant <privilege> on <table> to <user>;`
+
+***Ví dụ từ mã nguồn:***
+Tạo role `Truong_Phong_CTY` bằng các câu lệnh phía trên, sau đó ta sẽ gán quyền `update` và `insert` cho role `Truong_Phong_CTY` trên bảng `DuAn`.
 
 >`grant update, insert on DuAn to Truong_Phong_CTY;`
+
+**Code demo:**
+<link demo policy3>
 
 ## Policy 4: Giám đốc được phép xem thông tin dự án gồm (mã dự án, tên dự án, kinh phí, tên phòng chủ trì, tên chi nhánh chủ trì, tên trưởng dự án và tổng chi) (DAC).
 
