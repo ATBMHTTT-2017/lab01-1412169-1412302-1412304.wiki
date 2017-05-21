@@ -6,7 +6,7 @@
 + User NV112, NV212, NV142, NV332, NV422,... là các Trưởng đề án
 + User NV012, NV022, NV042, NV043, NV113, NV122, NV143, NV213, NV232, NV243, NV333 là các Nhân viên bình thường
 
-## Tạo user 
+# Tạo user 
 
 **Câu lệnh tạo user:**
 
@@ -16,7 +16,7 @@
 
 >`create user NV401 identified by 123;`
 
-## Tạo role:
+# Tạo role:
 **Câu lệnh tạo role:**
 
 >`create role <role name>;`
@@ -28,7 +28,7 @@
 **Code demo:**
 //lind demo policy1>
 
-## Gán user vào role:
+# Gán user vào role:
 
 **Câu lệnh thực hiện gán user vào role:**
 
@@ -41,11 +41,11 @@
 **Code demo:**
 //link demo policy2
 
-## Cơ chế DAC
+# Cơ chế DAC
 
 //Giới thiệu về cơ chế  DAC
 
-### a) Cấp quyền cho user:
+## a) Cấp quyền cho user:
 
 **Để cấp quyền cho một user ta sử dụng các câu lệnh sau:**
 ```
@@ -68,7 +68,7 @@ grant update, insert on DuAn to Truong_Phong_CTY // cấp quyền update,insert 
 **Code demo:** 
 //code demo policy 3
 
-### b) Cấp quyền trên view cho user:
+## b) Cấp quyền trên view cho user:
 
 Để user có thể xem những thông tin nhất định trên nhiều bảng khác nhau, đầu tiên chúng ta cần tạo một view, sau đó cấp quyền truy cập trên view đó cho user nhất định.
 
@@ -98,7 +98,7 @@ Sau đó gán quyền `select` trên `View_GiamDoc` cho `GiamDoc`:
 
 **Code demo:** // link code policy 4
 
-### c) Cấp quyền truy cập procedure cho user:
+## c) Cấp quyền truy cập procedure cho user:
 
 Để giúp hạn chế một số quyền thực thi một procedure nào đó, đầu tiên chúng ta tạo một procedure và gán quyền thực thi procedure cho những user nhất định. Và chỉ có những user này được quyền thực thi các procedure đó.
 
