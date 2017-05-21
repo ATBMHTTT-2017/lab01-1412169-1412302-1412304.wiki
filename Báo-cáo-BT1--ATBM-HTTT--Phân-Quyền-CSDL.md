@@ -4,13 +4,21 @@
 - Tạo role
 - Gán user vào role
 - Cơ chế DAC
+
 ----- Cấp quyền cho user
+
 ----- Cấp quyền cho user trên view
+
 ----- Cấp quyền thực thi procedure cho user 
+
 - Cơ chế VPD
+
 ----- Tạo hàm chính sách
+
 ----- Gán hàm chính sách vào bảng dữ liệu
+
 ----- Hủy hàm
+
 - Cơ chế OLS
 -----
 -----
