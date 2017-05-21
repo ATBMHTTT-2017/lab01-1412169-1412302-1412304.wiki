@@ -299,6 +299,64 @@ _Hoặc có thể tạo ngắn gọn như sau:_
 
 > `EXECUTE sa_components.create_GROUP ('ACCESS_CHITIEU',1000,'NV','NHANVIEN','QL');`
 
+### c) Tạo nhãn dữ liệu
+
+Chúng ta sẽ tạo ra các nhãn theo nhu cầu từ các level, compartment và group được tạo phía trên. 
+
+Chú ý: giá trị value được nghi từ trái sang phải theo thứ tự `level:compartment:group`
+
+_Các câu lệnh dùng để tạo nhãn dữ liệu:_ 
+
+Ví dụ tạo nhãn định nghĩa rằng, bất cứ dòng dữ liệu nào được gán nhãn này thuộc cấp NHÂN VIÊN (NV), chi tiêu cho LƯƠNG(LU) và dữ liệu này KHÔNG NHẠY CẢM (KNC)
+```
+EXECUTE 
+sa_components.create_LABEL
+(policy_name   => 'ACCESS_CHITIEU', 
+label_tag      => 17000,
+label_value  => 'KNC:LU:NV'
+);
+```
+_Hoặc có thể tạo ngắn gọn như sau:_
+
+> `EXECUTE sa_label_admin.create_label ('ACCESS_CHITIEU',17000,'BM:LU:NV');`
+
+### d)	Áp dụng chính sách
+
+**Gán label cho dữ liệu:**
+
+Có nhiều cách để tạo nhãn trên dòng dữ liệu:
++ C1:  Gán cụ thể thông qua câu lệnh INSERT hay UPDATE
++ C2: Dùng tùy chọn LABEL_DEFAULT
++ C3: Viết hàm phục vụ gán nhãn dữ liệu dựa vào nội dung của dữ liệu. Hàm này thực thi khi INSERT và UPDATE dữ liệu
+
+Tuy nhiên trong ví dụ này, chúng ta sẽ gán nhãn trên dữ liệu bằng cách thứ 1
+
+_Câu lệnh gán nhãn cho dữ liệu:_
+
+Ví dụ: gán nhãn dữ liệu này là dữ liệu thuộc dữ liệu chi tiêu cho LƯƠNG (LU) và KHÔNG NHẠY CẢM (KNC)
+```
+UPDATE chitieu 
+SET ols_chitieu=char_to_label ('ACCESS_CHITIEU', 'KNC:LU:')
+WHERE MACHITIEU = 'CT101';
+```
+
+### e)	Gán label cho user:
+
+Ví dụ: user NV113 được gán nhãn là KNC:LU
+
+// Nhớ chú thích lại trong file script phần này là gán label ko phải gán level)>
+```
+BEGIN
+sa_user_admin.set_user_labels
+(policy_name => 'ACCESS_CHITIEU',
+user_name => 'NV113',
+max_read_label => 'KNC:LU',
+max_write_label => '',
+min_write_label => '',
+def_label => 'KNC:LU,QL,VL:',
+row_label => '');
+END;
+```
 
 
 
