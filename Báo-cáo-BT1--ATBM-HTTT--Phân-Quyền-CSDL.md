@@ -1,3 +1,21 @@
+# Tổng quan nội dung:
+- Tổng quan về dữ liệu được khởi tạo
+- Tạo user
+- Tạo role
+- Gán user vào role
+- Cơ chế DAC
+----- Cấp quyền cho user
+----- Cấp quyền cho user trên view
+----- Cấp quyền thực thi procedure cho user 
+- Cơ chế VPD
+----- Tạo hàm chính sách
+----- Gán hàm chính sách vào bảng dữ liệu
+----- Hủy hàm
+- Cơ chế OLS
+-----
+-----
+-----
+
 # Tổng quan  về dữ liệu được khởi tạo
 
 + User NV000 là Giám Đốc
@@ -182,7 +200,60 @@ policy_name => 'S_NhanVien');             // tên hàm chính sách muốn xóa
 END;
 ```
 
-# Cơ chế OLS
+**Code demo cơ chế VPD:** // link code
+
+# Cơ chế OLS (Oracle Label Security)
+
+OLS (Oracle Label Security) dựa trên cơ chế MAC giúp điều khiển việc truy xuất nội dung của các dòng dữ liệu bằng cách so sánh nhãn của hàng dữ liệu với nhãn và quyền của user. Khi chủ thể truy cập đối tượng dữ liệu, nguyên tắc `no read-up + no write down` được đảm bảo để tránh dữ liệu có độ nhạy cảm cao được truy xuất bởi chủ thể có độ tin cậy thấp.
+
+Tạo chính sách OLS gồm:
++ Tạo chính sách OLS
++ Định nghĩa các thành phần mà một nhãn thuộc chính sách trên có thể có
++ Tạo nhãn dữ liệu (level, compartment, group)
++ Gán chính sách lên bảng hoặc schema muốn bảo vệ
++ Gán nhãn người dùng
+
+Ở mỗi phần, chúng ta sẽ dùng code mẫu có chú thích để trực quan và dễ hiểu hơn.
+
+### Hướng dẫn cài đặt OLS và cấu hình sử dụng OLS: // link
+
+### a) Tạo chính sách OLS:
+
+**Ví dụ:** tạo chính sách có tên là `ACCESS_CHITIEU` trên schema `bt_dba` và bảng `CHITIEU` với table_option là `NO_CONTROL`
+```
+BEGIN
+sa_policy_admin.apply_table_policy
+(policy_name => 'ACCESS_CHITIEU' 
+schema_name => 'bt_dba',
+table_name => 'CHITIEU',
+table_options => 'NO_CONTROL');
+END;
+```
+
+Optine `NO_CONTROL` giúp cho chính sách OLS chưa được áp dụng. Sau khi định nghĩa thành phần nhãn và tạo nhãn cho dữ liệu thì chúng ta sẽ option này.
+
+### b)	Định nghĩa các thành phần mà một nhãn thuộc chính sách nên có
+Định nghĩa một nhãn nghĩa là định nghĩa 3 thứ: level, compartment và group. Định nghĩa level là bắt buộc phải có nếu muốn tạo nhãn, còn compartment và group là tùy chọn thêm, có hoặc không đều được. 
+
+**Định nghĩa level:**
+ 
+Level dùng để biểu diễn độ nhạy cảm của dữ liệu. Level có giá trị level_num càng cao thì độ nhạy cảm càng lớn. Oracle hỗ trợ 10.000 level trong một chính sách vì vậy level_num có giá trị từ 0-9999.
+
+**Câu lệnh dùng để tạo level:**
+```
+EXECUTE
+sa_components.create_LEVEL
+(policy_name => 'ACCESS_CHITIEU', 
+level_num  => 1000,
+short_name  => 'KNC',
+long_name  => 'KHONGNHAYCAM'
+); 
+```
+Hoặc tạo ngắn gọn như sau:
+
+> `EXECUTE sa_components.create_LEVEL ('ACCESS_CHITIEU',1000,'KNC','KHONGNHAYCAM');`
+
+
 
 
 
