@@ -248,7 +248,7 @@ Optine `NO_CONTROL` giúp cho chính sách OLS chưa được áp dụng. Sau kh
  
 Level dùng để biểu diễn độ nhạy cảm của dữ liệu. Level có giá trị `level_num` càng cao thì độ nhạy cảm càng lớn. Oracle hỗ trợ 10.000 level trong một chính sách vì vậy `level_num` có giá trị từ 0-9999.
 
-**Câu lệnh dùng để tạo level:**
+_Câu lệnh dùng để tạo level:_
 ```
 EXECUTE
 sa_components.create_LEVEL
@@ -258,7 +258,7 @@ short_name  => 'KNC',
 long_name  => 'KHONGNHAYCAM'
 ); 
 ```
-Hoặc tạo ngắn gọn như sau:
+_Hoặc tạo ngắn gọn như sau:_
 
 > `EXECUTE sa_components.create_LEVEL ('ACCESS_CHITIEU',1000,'KNC','KHONGNHAYCAM');`
 
@@ -266,7 +266,7 @@ Hoặc tạo ngắn gọn như sau:
 
 Compartment giúp phân loại dữ liệu theo lĩnh vực, chuyên ngành, dự án,… Compartment không thể hiện độ nhạy cảm của dữ liệu, không liên quan đến chỉ số `level_num` phía trên. Giá trị của nó dùng để quy định thứ tự hiển thị của các compartment trong một label. Oracle hỗ trợ 10.000 compartment trong một chính sách vì vậy `comp_num` có giá trị từ 0-9999. 
 
-Câu lệnh dùng để tạo compartment:
+_Câu lệnh dùng để tạo compartment:_
 ```
 EXECUTE
 sa_components.create_COMPARTMENT 
@@ -276,7 +276,7 @@ short_name     => 'LU',
 long_name      => 'LUONG', 
 );
 ```
-Hoặc có thể tạo ngắn gọn như sau:
+_Hoặc có thể tạo ngắn gọn như sau:_
 
 > `EXECUTE sa_components.create_COMPARTMENT ('ACCESS_CHITIEU',1000,'LU','LUONG');`
 
@@ -284,7 +284,7 @@ Hoặc có thể tạo ngắn gọn như sau:
 
 Group giúp phân loại dữ liệu theo cấp độ người dùng, cũng không liên quan đến độ nhạy cảm (level_num) của dữ liệu. Giá trị của nó dùng để quy định thứ tự hiển thị của các group trong một label. Oracle hỗ trợ 10.000 group trong một chính sách vì vậy `group_num` có giá trị từ 0-9999. 
 
-Câu lệnh dùng để tạo group:
+_Câu lệnh dùng để tạo group:_
 ```
 EXECUTE 
 sa_components.create_GROUP
@@ -295,7 +295,7 @@ long_name      => 'NHANVIEN',
 parent_ name => ‘QL’
 );
 ```
-Hoặc có thể tạo ngắn gọn như sau:
+_Hoặc có thể tạo ngắn gọn như sau:_
 
 > `EXECUTE sa_components.create_GROUP ('ACCESS_CHITIEU',1000,'NV','NHANVIEN','QL');`
 
