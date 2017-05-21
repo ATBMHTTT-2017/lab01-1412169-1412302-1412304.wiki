@@ -30,7 +30,7 @@
 
 ## Gán user vào role:
 
-**Câu lệnh thực hiện gán user vào role: **
+**Câu lệnh thực hiện gán user vào role:**
 
 >`grant <role name> to <user>;`
 
@@ -38,7 +38,7 @@
 
 >`grant GiamDoc to NV000;`
 
-**Code demo: **
+**Code demo:**
 //link demo policy2
 
 ## Cơ chế DAC
