@@ -106,7 +106,7 @@ Sau đó gán quyền `select` trên `View_GiamDoc` cho `GiamDoc`:
 
 Để giúp hạn chế một số quyền thực thi một procedure nào đó, đầu tiên chúng ta tạo một procedure và gán quyền thực thi procedure cho những user nhất định. Và chỉ có những user này được quyền thực thi các procedure đó.
 
-**Tạo procedure: ** 
+**Tạo procedure:** 
 
 Tham khảo cách tạo procedure tại: https://docs.oracle.com/database/121/LNPLS/create_procedure.htm#LNPLS01373
 
@@ -124,9 +124,65 @@ Cấp quyền thực thi procedure `CapNhatThongTin_TruongPhong` cho user `Truon
 
 **Code demo:** // link code demo policy5
 
+# Cơ chế VPD
 
+VPD là cơ chế AC của Oracle giúp điều khiển truy cập dựa trên nội dung dữ liệu (content-based access control). Cơ chế này giúp chúng ta hạn chế tạo ra các view và  gán quyền trên các view đó. Nó giúp tạo và ép thỏa một chính sách bảo mật trên bảng.
 
+Tạo VPD gồm 3 bước: 
++ Tạo hàm chính sách(policy)
++ Gán chính sách vào bảng dữ liệu
++ Hủy hàm (nếu có)
 
+Trong phần này, chúng ta sẽ cùng xét thẳng ví dụ demo để hiểu hơn. Đối với các đoạn code bên dưới, mỗi dòng code đều được chú thích về chức năng của nó. 
+
+### Tạo hàm chính sách:
+```
+CREATE OR REPLACE FUNCTION Select_NhanVien ( // Select_NhanVien là tên function    
+p_schema IN VARCHAR2 DEFAULT NULL,
+p_object IN VARCHAR2 DEFAULT NULL)
+RETURN VARCHAR2 
+AS
+BEGIN
+SELECT COUNT (*) INTO num from PhongBan, ChiNhanh, DuAn 
+WHERE user = truongPhong OR user = truongChiNhanh OR user = truongDA;
+IF (num > 0) THEN                          // nếu là  trưởng phòng, trưởng chi nhánh hoặc trưởng dự án thì được xem tất cả
+RETURN '';                                           
+ELSE                                       // ngược lại chỉ xem được thông tin của user đó
+RETURN 'USER=maNV';                          
+END IF;
+EXCEPTION
+      WHEN OTHERS THEN RETURN '1 = 0';
+END;
+```
+
+### Gán chính sách vào bảng dữ liệu:
+```
+BEGIN 
+DBMS_RLS.add_policy
+(object_schema => ‘sys_bt1’,               // tên schema mà bạn muốn thực hiện chính sách bảo vệ 
+                                           // (trường hợp này là sys_bt1)
+object_name => ‘NhanVien’,                 // đối tượng mà bạn muốn bảo vệ (trường hợp này là bảng NhanVien)
+policy_name => 'S_NhanVien',               // tên policy (trường hợp này là S_NhanVien)
+function_schema => 'sys_bt1',              // cho biết schema nào sở hữu policy này (trường hợp này là sys_bt1)
+policy_function => 'Select_NhanVien',      // tên function được tạo phía trên (trường hợp này là Select_NhanVien)
+sec_relevant_cols=>'Luong',                // cho phép nhân viên chỉ được xem "lương" của mình mà 
+                                           // không xem được của người khác
+sec_relevant_cols_opt=>dbms_rls.ALL_ROWS); // cho phép thấy tất cả dòng dữ liệu thỏa câu truy vấn
+                                           // nhưng những dòng không được phép thấy hiển thị giá trị null
+END;
+```
+
+### Hủy hàm:
+```
+BEGIN
+DBMS_RLS.drop_policy
+(object_schema => 'sys_bt1',              // tên schema mà bạn muốn xóa hàm chính sách                                          
+object_name => 'NhanVien',                // đối tượng mà bạn muốn xóa hàm chính sách                                  
+policy_name => 'S_NhanVien');             // tên hàm chính sách muốn xóa
+END;
+```
+
+# Cơ chế OLS
 
 
 
