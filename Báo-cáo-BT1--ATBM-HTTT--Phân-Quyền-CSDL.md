@@ -2,7 +2,7 @@
 
 + User NV000 là Giám Đốc
 + User NV001, NV101, NV201, NV301,... là các Trưởng chi nhánh
-+ User NV011, NV021, NV031, NV NV011, NV021, NV031, NV041, NV111, NV121, NV131,... là các Trưởng phòng
++ User NV011, NV021, NV031, NV011, NV021, NV031, NV041, NV111, NV121, NV131,... là các Trưởng phòng
 + User NV112, NV212, NV142, NV332, NV422,... là các Trưởng đề án
 + User NV012, NV022, NV042, NV043, NV113, NV122, NV143, NV213, NV232, NV243, NV333 là các Nhân viên bình thường
 
@@ -58,7 +58,7 @@ grant <privilege> on <table/view> to <user name> with grant option; // gán quy�
 + Tùy chọn `with grant option` được tạo ra khi bạn muốn người được cấp quyền có thể cấp quyền vừa được cấp cho người khác.
 ```
 
-**Ví dụ từ mã nguồn:** tạo ra một role tên là “Truong_Phong_CTY” ,gán cho nhân viên có mã là “NV011” là  “Truong_Phong_CTY” cho phép “Truong_Phong_CTY” được cập nhật và thêm thông tin Dự án:
+**Ví dụ từ mã nguồn:** tạo ra một role tên là `Truong_Phong_CTY` ,gán cho nhân viên có mã là `NV011` là  `Truong_Phong_CTY` cho phép `Truong_Phong_CTY` được cập nhật và thêm thông tin Dự án:
 ```
 create role Truong_Phong_CTY;                    // tạo ra một role tên là Truong_Phong_CTY
 grant create session to Truong_Phong_CTY;  
