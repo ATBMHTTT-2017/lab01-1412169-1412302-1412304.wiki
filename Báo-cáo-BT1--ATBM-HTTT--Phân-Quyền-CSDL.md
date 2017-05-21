@@ -1,32 +1,41 @@
-## Policy 1: Tạo tài khoản cho các nhân viên trong bảng nhân viên
+# Tổng quan  về dữ liệu được khởi tạo
 
-### Tạo các user ứng với mã nhân viên, trong đó:
++ User NV000 là Giám Đốc
 
->`User NV000 là Giám Đốc`
++ User NV001, NV101, NV201, NV301,... là các Trưởng chi nhánh
 
->`User NV001, NV101, NV201, NV301,... là các Trưởng chi nhánh`
++ User NV011, NV021, NV031, NV NV011, NV021, NV031, NV041, NV111, NV121, NV131,... là các Trưởng phòng
 
->`User NV011, NV021, NV031, NV NV011, NV021, NV031, NV041, NV111, NV121, NV131,... là các Trưởng phòng`
++ User NV112, NV212, NV142, NV332, NV422,... là các Trưởng đề án
 
->`User NV112, NV212, NV142, NV332, NV422,... là các Trưởng đề án`
++ User NV012, NV022, NV042, NV043, NV113, NV122, NV143, NV213, NV232, NV243, NV333 là các Nhân viên bình thường
 
->`User NV012, NV022, NV042, NV043, NV113, NV122, NV143, NV213, NV232, NV243, NV333 là các Nhân viên bình thường`
+## Tạo user 
 
-+ #### Ví dụ từ mã nguồn:
+**Câu lệnh tạo user:**
+
+>`create user <user name> identified by <password>;`
+
+**Ví dụ từ mã nguồn:**
 
 >`create user NV401 identified by 123;`
 
-## Policy2: Tạo role cho các vị trí phù hợp của công ty
+## Tạo role:
+**Câu lệnh tạo role:**
 
-### Tạo ra 5 role gồm: GiamDoc, Truong_CN_CTY, Truong_Phong_CTY, Truong_DA_CTY, NV_BT_CTY
+>`create role <role name>;`
 
-+ #### Ví dụ từ mã nguồn:
+*Ví dụ từ mã nguồn:* Tạo ra một role có tên là GiamDoc
 
 >`create role GiamDoc;`
 
-### Sau đó gán từng User vừa tạo ở policy 1 cho vào từng role tương ứng.
+## Gán user vào role:
 
-+ #### Ví dụ từ mã nguồn:
+**Câu lệnh thực hiện gán user vào role: **
+
+>`grant <role name> to <user>;`
+
+**Ví dụ từ mã nguồn:**
 
 >`grant GiamDoc to NV000;`
 
@@ -202,7 +211,7 @@
 
 ##### Sau đó gán nhãn cho các user là Trưởng phòng
 
-+ ### Ví dụ từ mã nguồn:
++ ### Ví dụ từ  mã nguồn
 
 >`BEGIN`
 
