@@ -26,7 +26,7 @@
 >`create role GiamDoc;`
 
 **Code demo:**
-<lind demo policy1>
+//lind demo policy1>
 
 ## Gán user vào role:
 
@@ -39,28 +39,82 @@
 >`grant GiamDoc to NV000;`
 
 **Code demo: **
-<link demo policy2>
+//link demo policy2
 
-## Gán quyền cho user:
+## Cơ chế DAC
 
-**Câu lệnh thực hiện gán quyền cho user:**
+//Giới thiệu về cơ chế  DAC
 
->`grant <privilege> on <table> to <user>;`
+### a) Cấp quyền cho user:
 
-***Ví dụ từ mã nguồn:***
-Tạo role `Truong_Phong_CTY` bằng các câu lệnh phía trên, sau đó ta sẽ gán quyền `update` và `insert` cho role `Truong_Phong_CTY` trên bảng `DuAn`.
+**Để cấp quyền cho một user ta sử dụng các câu lệnh sau:**
+```
+create role <role name>;                                            // tạo role
+grant create session to <role name>;                                //
+grant <role name> to <user>;                                        // gán role cho user
+grant <privilege> on <table/view> to <user name> with grant option; // gán quyền cho user
+// privilege = `select`, `insert`, `update`, `delete`
+// tùy chọn `with grant option` được tạo ra khi bạn muốn người được cấp quyền có thể cấp quyền vừa được cấp cho người khác.
+```
 
->`grant update, insert on DuAn to Truong_Phong_CTY;`
+**Ví dụ từ mã nguồn:** tạo ra một role tên là “Truong_Phong_CTY” ,gán cho nhân viên có mã là “NV011” là  “Truong_Phong_CTY” cho phép “Truong_Phong_CTY” được cập nhật và thêm thông tin Dự án:
+```
+create role Truong_Phong_CTY;                    // tạo ra một role tên là Truong_Phong_CTY
+grant create session to Truong_Phong_CTY;  
+grant Truong_Phong_CTY to NV011;                 // gán cho nhân viên có mã NV011 là Truong_Phong_CTY
+grant update, insert on DuAn to Truong_Phong_CTY // cấp quyền update,insert trên toàn bảng DuAn cho Truong_Phong_CTY
+```
+**Code demo:** 
+//code demo policy 3
+
+### b) Cấp quyền trên view cho user:
+
+Để user có thể xem những thông tin nhất định trên nhiều bảng khác nhau, đầu tiên chúng ta cần tạo một view, sau đó cấp quyền truy cập trên view đó cho user nhất định.
+
+**Tạo view:**
+
+Câu lệnh tạo view như sau: 
+```
+create or replace view <view name> 
+as select <column> 
+from <table> 
+where <conditions>
+```
+
+**Cấp quyền trên view cho user:**
+
+Câu lệnh cấp quyền trên view cho user như sau: 
+
+> `grant <privilege> on <view name> to <user>;`
+
+**Ví dụ từ mã nguồn:** Tạo view `View_GiamDo`c chứa thông tin dự án gồm (mã dự án, tên dự án, kinh phí, tên phòng chủ trì, tên chi nhánh chủ trì, tên trưởng dự án và tổng chi). Các thông tin này nằm trên nhiều bảng khác nhau. Sau đó gán quyền `select` trên `View_GiamDoc` cho `GiamDoc`:
+
+Đầu tiên, tạo view View_GiamDoc bằng câu lệnh tạo view phía trên.
+
+Sau đó gán quyền `select` trên `View_GiamDoc` cho `GiamDoc`:
+
+>`grant select on View_GiamDoc to GiamDoc;`
+
+### c) Cấp quyền truy cập procedure cho user:
+
+
+
+
+
+
+
+
+
+
+
+//-----------------------------------------------------------------------
+
+
 
 **Code demo:**
 <link demo policy3>
 
-## Policy 4: Giám đốc được phép xem thông tin dự án gồm (mã dự án, tên dự án, kinh phí, tên phòng chủ trì, tên chi nhánh chủ trì, tên trưởng dự án và tổng chi) (DAC).
-
-### Giải pháp: Tạo ra 1 view và sau đó cấp quyền truy cập trên view đó cho role GiamDoc
-
-### Tạo view có tên là View_GiamDoc, sử dụng kết bằng từ những bảng DuAn, ChiNhanh, NhanVien, PhongBan, ChiTieu để lấy ra những thông tin thỏa mãn yêu cầu
-
+## Cơ chế DAC
 + #### Ví dụ từ mã nguồn: 
 
 >`create or replace view View_GiamDoc `
