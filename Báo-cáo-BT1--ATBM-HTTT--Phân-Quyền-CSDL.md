@@ -358,6 +358,38 @@ row_label => '');
 END;
 ```
 
+// <Chỗ này thêm phần giải thích nguyên tắc đọc và nguyên tắc ghi khi so sánh>
+
+Chú ý: 
++ User không thể ghi dữ liệu có level < minimum level của user
++ User không thể ghi dữ liệu có level > current session level của user.
++ User chỉ có thể đọc dữ liệu có level < minimum level của user.
+
+**Kiểm tra thực thi chính sách:**
+
+Thực hiện thay đổi table_option phía trên. Đầu tiên chúng ta thực hiện xóa chính sách sau đó apply lại.
+
+_Để xóa chính sách:_
+```
+BEGIN
+sa_policy_admin.REMOVE_table_policy
+(policy_name => 'ACCESS_CHITIEU',
+schema_name => 'bt_dba',
+table_name => 'CHITIEU');
+END;
+```
+Để apply lại chính sách với table_option là `READ_CONTROL`,`WRITE_CONTROL`,`CHECK_CONTROL`
+```
+BEGIN
+sa_policy_admin.APPLY_table_policy
+(policy_name => 'ACCESS_CHITIEU',
+schema_name => 'bt_dba',
+table_name => 'CHITIEU',
+table_options =>
+'READ_CONTROL,WRITE_CONTROL,CHECK_CONTROL');
+END;
+```
+
 
 
 
