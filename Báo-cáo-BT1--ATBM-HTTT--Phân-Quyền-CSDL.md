@@ -53,12 +53,14 @@ create role <role name>;                                            // tạo rol
 grant create session to <role name>;                                //
 grant <role name> to <user>;                                        // gán role cho user
 grant <privilege> on <table/view> to <user name> with grant option; // gán quyền cho user
+```
 
 + Privilege = `select`, `insert`, `update`, `delete`
 + Tùy chọn `with grant option` được tạo ra khi bạn muốn người được cấp quyền có thể cấp quyền vừa được cấp cho người khác.
-```
 
-**Ví dụ từ mã nguồn:** tạo ra một role tên là `Truong_Phong_CTY` ,gán cho nhân viên có mã là `NV011` là  `Truong_Phong_CTY` cho phép `Truong_Phong_CTY` được cập nhật và thêm thông tin Dự án:
+**Ví dụ từ mã nguồn:** 
+
+Tạo ra một role tên là `Truong_Phong_CTY` ,gán cho nhân viên có mã là `NV011` là  `Truong_Phong_CTY` cho phép `Truong_Phong_CTY` được cập nhật và thêm thông tin Dự án:
 ```
 create role Truong_Phong_CTY;                    // tạo ra một role tên là Truong_Phong_CTY
 grant create session to Truong_Phong_CTY;  
@@ -88,7 +90,9 @@ Câu lệnh cấp quyền trên view cho user như sau:
 
 > `grant <privilege> on <view name> to <user>;`
 
-**Ví dụ từ mã nguồn:** Tạo view `View_GiamDo`c chứa thông tin dự án gồm (mã dự án, tên dự án, kinh phí, tên phòng chủ trì, tên chi nhánh chủ trì, tên trưởng dự án và tổng chi). Các thông tin này nằm trên nhiều bảng khác nhau. Sau đó gán quyền `select` trên `View_GiamDoc` cho `GiamDoc`:
+**Ví dụ từ mã nguồn:** 
+
+Tạo view `View_GiamDo`c chứa thông tin dự án gồm (mã dự án, tên dự án, kinh phí, tên phòng chủ trì, tên chi nhánh chủ trì, tên trưởng dự án và tổng chi). Các thông tin này nằm trên nhiều bảng khác nhau. Sau đó gán quyền `select` trên `View_GiamDoc` cho `GiamDoc`:
 
 Đầu tiên, tạo view View_GiamDoc bằng câu lệnh tạo view phía trên.
 
@@ -102,7 +106,9 @@ Sau đó gán quyền `select` trên `View_GiamDoc` cho `GiamDoc`:
 
 Để giúp hạn chế một số quyền thực thi một procedure nào đó, đầu tiên chúng ta tạo một procedure và gán quyền thực thi procedure cho những user nhất định. Và chỉ có những user này được quyền thực thi các procedure đó.
 
-**Tạo procedure: ** //tham khảo tạo link....
+**Tạo procedure: ** 
+
+Tham khảo cách tạo procedure tại: https://docs.oracle.com/database/121/LNPLS/create_procedure.htm#LNPLS01373
 
 **Cấp quyền thực thi procedure cho user:**
 
@@ -110,7 +116,9 @@ Sau đó gán quyền `select` trên `View_GiamDoc` cho `GiamDoc`:
 
 >`grant execute on <procedure name> to <user>;`
 
-**Ví dụ từ mã nguồn:** cấp quyền thực thi procedure CapNhatThongTin_TruongPhong cho user Truong_CN_CTY
+**Ví dụ từ mã nguồn:** 
+
+Cấp quyền thực thi procedure `CapNhatThongTin_TruongPhong` cho user `Truong_CN_CTY`
 
 > `grant execute on CapNhatThongTin_TruongCN to Truong_CN_CTY;`
 
