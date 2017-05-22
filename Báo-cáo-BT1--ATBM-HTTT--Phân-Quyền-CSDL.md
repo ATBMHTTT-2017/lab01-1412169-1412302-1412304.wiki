@@ -197,7 +197,7 @@ Tạo chính sách OLS gồm:
 
 Ở mỗi phần, chúng ta sẽ dùng code mẫu có chú thích để trực quan và dễ hiểu hơn.
 
-### Hướng dẫn cài đặt OLS và cấu hình sử dụng OLS: // link
+### Hướng dẫn cài đặt OLS và cấu hình sử dụng OLS: http://www.oracle.com/webfolder/technetwork/tutorials/obe/db/10g/r2/prod/install/olsinst/olsinst_otn.htm
 
 ### a) Tạo chính sách OLS:
 
