@@ -51,9 +51,6 @@
 
 >`create role GiamDoc;`
 
-**Code demo:**
-//lind demo policy1>
-
 # Gán user vào role:
 
 **Câu lệnh thực hiện gán user vào role:**
@@ -63,9 +60,6 @@
 **Ví dụ từ mã nguồn:**
 
 >`grant GiamDoc to NV000;`
-
-**Code demo:**
-//link demo policy2
 
 # Cơ chế DAC
 
@@ -93,8 +87,6 @@ grant create session to Truong_Phong_CTY;
 grant Truong_Phong_CTY to NV011;                 // gán cho nhân viên có mã NV011 là Truong_Phong_CTY
 grant update, insert on DuAn to Truong_Phong_CTY // cấp quyền update,insert trên toàn bảng DuAn cho Truong_Phong_CTY
 ```
-**Code demo:** 
-//code demo policy 3
 
 ## b) Cấp quyền trên view cho user:
 
@@ -126,8 +118,6 @@ Sau đó gán quyền `select` trên `View_GiamDoc` cho `GiamDoc`:
 
 >`grant select on View_GiamDoc to GiamDoc;`
 
-**Code demo:** // link code policy 4
-
 ## c) Cấp quyền truy cập procedure cho user:
 
 Để giúp hạn chế một số quyền thực thi một procedure nào đó, đầu tiên chúng ta tạo một procedure và gán quyền thực thi procedure cho những user nhất định. Và chỉ có những user này được quyền thực thi các procedure đó.
@@ -147,8 +137,6 @@ Tham khảo cách tạo procedure tại: https://docs.oracle.com/database/121/LN
 Cấp quyền thực thi procedure `CapNhatThongTin_TruongPhong` cho user `Truong_CN_CTY`
 
 > `grant execute on CapNhatThongTin_TruongCN to Truong_CN_CTY;`
-
-**Code demo:** // link code demo policy5
 
 # Cơ chế VPD
 
@@ -207,8 +195,6 @@ object_name => 'NhanVien',                // đối tượng mà bạn muốn x�
 policy_name => 'S_NhanVien');             // tên hàm chính sách muốn xóa
 END;
 ```
-
-**Code demo cơ chế VPD:** // link code
 
 # Cơ chế OLS (Oracle Label Security)
 
