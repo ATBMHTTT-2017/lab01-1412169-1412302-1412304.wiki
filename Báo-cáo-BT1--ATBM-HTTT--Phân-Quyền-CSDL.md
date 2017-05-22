@@ -318,7 +318,6 @@ WHERE MACHITIEU = 'CT101';
 
 Ví dụ: user NV113 được gán nhãn là KNC:LU
 
-// Nhớ chú thích lại trong file script phần này là gán label ko phải gán level)>
 ```
 BEGIN
 sa_user_admin.set_user_labels
@@ -331,8 +330,6 @@ def_label => 'KNC:LU,QL,VL:',
 row_label => '');
 END;
 ```
-
-// <Chỗ này thêm phần giải thích nguyên tắc đọc và nguyên tắc ghi khi so sánh>
 
 Chú ý: 
 + User không thể ghi dữ liệu có level < minimum level của user
